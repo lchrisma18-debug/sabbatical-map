@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Trip to-dos · Flexible Day Map</title>
+<style>
+:root{--ink:#182521;--muted:#64716a;--paper:#f5f2e9;--card:#fffdf8;--line:#deded2;--green:#173f35;--orange:#d8794d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:26px}.head{padding:20px 0}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#427363;font-size:11px;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.05em;line-height:1.05;margin:7px 0}p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0 0 10px}
+.tab{display:inline-block;text-decoration:none;color:var(--green);font-weight:800;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tab.active{background:var(--green);border-color:var(--green);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.card h2{font-size:18px;margin:0 0 3px}.sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+.flight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.flight{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f4f7f1}.flight strong{display:block;font-size:14px}.flight small{color:var(--muted)}
+.todo-list{display:grid;gap:8px}.todo{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:white;padding:11px}.todo input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green);flex:none}.todo label{flex:1;cursor:pointer}.todo strong{display:block;font-size:14px}.todo small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.todo a{color:var(--green);font-weight:700}.todo.done{opacity:.62}.todo.done strong{text-decoration:line-through}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:14px}.note{font-size:12px;color:var(--muted);margin-top:10px}.badge{display:inline-block;background:#e9efe8;color:#35634e;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:20px;margin-bottom:8px}
+@media(max-width:700px){.wrap{padding:17px}.flight-grid{grid-template-columns:1fr 1fr}.sections{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div class="eyebrow">Flexible trip planning</div><h1>Trip to-dos</h1><p>Flight legs, prep tasks, and reminders for when you arrive. Checkmarks are saved in this browser only.</p></header>
+<nav class="tabs" aria-label="Trip pages"><a class="tab" href="./">Map</a><a class="tab active" href="./todos.html" aria-current="page">To-dos</a></nav>
+<section class="card" aria-labelledby="flights"><h2 id="flights">Flight legs</h2><p class="sub">Route overview from your notes. Dates and booking details are omitted here.</p>
+<div class="flight-grid"><div class="flight"><strong>Madison → Chicago</strong><small>Outbound connection</small></div><div class="flight"><strong>Chicago → Phuket</strong><small>Outbound international</small></div><div class="flight"><strong>Phuket → Bangkok</strong><small>Thailand domestic</small></div><div class="flight"><strong>Bangkok → Singapore → Chicago</strong><small>Return route</small></div></div></section>
+<div class="sections">
+<section class="card"><span class="badge">Before the trip</span><h2>Book and prepare</h2><p class="sub">Plan these before departure.</p><div class="todo-list">
+<div class="todo"><input type="checkbox" id="michelin"><label for="michelin"><strong>Book a Michelin-star restaurant in Bangkok</strong><small>Choose a restaurant and secure a reservation. <a href="https://guide.michelin.com/us/en/bangkok-region/bangkok_1106530/restaurants" target="_blank" rel="noopener">Browse the Michelin Guide</a></small></label></div>
+<div class="todo"><input type="checkbox" id="uss"><label for="uss"><strong>Buy Universal Studios Singapore tickets</strong><small>Check the official ticket options before your Singapore visit. <a href="https://www.rwsentosa.com/en/attractions/universal-studios-singapore" target="_blank" rel="noopener">Universal Studios Singapore</a></small></label></div>
+<div class="todo"><input type="checkbox" id="insurance"><label for="insurance"><strong>Buy travel insurance</strong><small>Keep the policy details available during the trip.</small></label></div>
+<div class="todo"><input type="checkbox" id="tdac"><label for="tdac"><strong>Submit the Thailand Digital Arrival Card (TDAC)</strong><small>Submit within 3 days before arrival in Thailand. <a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener">Official Thailand Immigration form</a></small></label></div>
+</div></section>
+<section class="card"><span class="badge">Pack</span><h2>Purchase and pack</h2><p class="sub">Items from your trip notes.</p><div class="todo-list">
+<div class="todo"><input type="checkbox" id="pants"><label for="pants"><strong>Hailey: lightweight long pants and a shawl</strong><small>Buy and pack.</small></label></div>
+<div class="todo"><input type="checkbox" id="converters"><label for="converters"><strong>Outlet converters</strong><small>Pack compatible plug adapters.</small></label></div>
+<div class="todo"><input type="checkbox" id="caffeine"><label for="caffeine"><strong>Alani or Celsius packets</strong><small>Pack travel-friendly drink packets.</small></label></div>
+<div class="todo"><input type="checkbox" id="gum"><label for="gum"><strong>Bring gum for the flights</strong><small>Keep it in your carry-on.</small></label></div>
+</div></section></div>
+<div class="sections">
+<section class="card"><span class="badge">When you arrive</span><h2>Phuket</h2><p class="sub">At the hotel and on landing.</p><div class="todo-list">
+<div class="todo"><input type="checkbox" id="boat"><label for="boat"><strong>At hotel check-in: ask about and book a boat tour</strong><small>Ask the hotel which Racha / island route is running and what pickup options are available.</small></label></div>
+<div class="todo"><input type="checkbox" id="elephants"><label for="elephants"><strong>Confirm the Hidden Forest Elephant Reserve booking</strong><small>Verify pickup time and hotel pickup details.</small></label></div>
+<div class="todo"><input type="checkbox" id="landing"><label for="landing"><strong>Buy water, sunscreen, and bug repellent</strong><small>Pick these up after landing.</small></label></div>
+</div></section>
+<section class="card"><span class="badge">Keep flexible</span><h2>Day-of reminders</h2><p class="sub">Use the map’s area ideas when choosing what fits each day.</p><div class="todo-list">
+<div class="todo"><input type="checkbox" id="checkin"><label for="checkin"><strong>Check in at each hotel</strong><small>Use the hotel pins on the map; stay dates are intentionally left off this page.</small></label></div>
+<div class="todo"><input type="checkbox" id="dayplan"><label for="dayplan"><strong>Pick nearby stops for an open day</strong><small>Open the Map tab and choose a “Show route” idea for Bangkok or Singapore.</small></label></div>
+</div></section></div>
+<p class="note">Your checkmarks stay in this browser on this device; they are not sent to the public site.</p>
+</main>
+<script>
+const items=[...document.querySelectorAll('.todo input[type="checkbox"]')],key="flexible-trip-todos-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+for(const input of items){input.checked=!!saved[input.id];input.closest(".todo").classList.toggle("done",input.checked);input.addEventListener("change",()=>{saved[input.id]=input.checked;localStorage.setItem(key,JSON.stringify(saved));input.closest(".todo").classList.toggle("done",input.checked)})}
+</script>
+</body></html>
